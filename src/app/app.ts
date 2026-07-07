@@ -1,11 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { MetaService } from './services/meta';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  standalone: false,
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  standalone: false
 })
-export class App {
-  protected readonly title = signal('task7-services');
+export class AppComponent implements OnInit {
+  title = 'Desk Page';
+
+  constructor(private metaService: MetaService) { }
+
+  ngOnInit(): void {
+    this.metaService.setOgDescription('root_desc');
+    this.metaService.setTitle('Desk Page');
+  }
 }
